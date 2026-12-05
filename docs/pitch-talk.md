@@ -1,6 +1,6 @@
 # VisionX: pitch mətni (danışan: Əli)
 
-Deck: VisionX — Pitch Deck v2 (14 slayd). Slayd 4-dəki video (33 san) öz-özünə, səsli oynayır. Video gedəndə danışmayın: hər şeyi videodakı yazılar deyir. Ümumi ~2:50.
+Deck: VisionX — Pitch Deck v2 (14 slayd). Slayd 4-dəki video (33 san) öz-özünə, səsli oynayır. Video gedəndə danışmayın: hər şeyi videodakı yazılar deyir. Ümumi ~2:45.
 
 ---
 
@@ -35,16 +35,16 @@ Multispektral dron 8 000 manatdan başlayır və problemin səbəbini göstərmi
 Gəlirimiz üç mənbədən gəlir: dron paketi, mövsümdə hektar başına 5 manat abunə və dronu olmayan fermer üçün hektarı 15 manata bütün mövsümlük dron xidməti.
 
 **▶ Slayd 11 · Yol xəritəsi (2:11)**
-MVP hazırdır, növbəti addım sahədə sınaqdır. Pilotdan sonra hədəfimiz Azərbaycan sahələrində 85% zona və 80% diaqnoz dəqiqliyidir.
+MVP hazırdır, növbəti addım sahədə sınaqdır.
 
-**▶ Slayd 12 · Təklif (2:20)**
+**▶ Slayd 12 · Təklif (2:15)**
 Bizə bir pilot mövsümü lazımdır: 8 000 manat, Qarabağda 300 hektar, 4 fermer və 1 aqropark. Bir də Qarabağ aqroparkları və Kənd Təsərrüfatı Nazirliyi ilə əlaqə istəyirik.
 
-**▶ Slayd 13 · Komanda (2:32)**
+**▶ Slayd 13 · Komanda (2:27)**
 Komandamızda Elxan AI tərəfinə, İnci layihənin idarəsinə baxır, mən isə biznesə.
 
-**▶ Slayd 14 · Təşəkkür (2:38)**
+**▶ Slayd 14 · Təşəkkür (2:33)**
 Gələn iyul Səməd əmi ləkəni gözü ilə yox, telefonunda görəcək, özü də iki həftə tez. Dərmanı da yalnız oraya vuracaq.
 VisionX: sahənizi yuxarıdan görün. Təşəkkür edirik.
 
-**(Son: ~2:50)**
+**(Son: ~2:45)**
