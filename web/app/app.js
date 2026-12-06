@@ -175,6 +175,19 @@ async function renderField(rec) {
   const s = rec.stats;
   const advice = fieldAdvice(s, rec.hot);
   const ranked = [...rec.zones].filter((z) => z.veg >= 10).sort((a, b) => b.score - a.score).slice(0, 6);
+  const prev = (await listAnalyses().catch(() => [])).filter((a) => a.mode === 'field' && a.id !== rec.id && a.name === rec.name && a.date < rec.date && a.zones).sort((a, b) => b.date - a.date)[0];
+  let trendHtml = '';
+  if (prev) {
+    const pz = Object.fromEntries(prev.zones.map((z) => [z.id, z]));
+    const worse = rec.zones.filter((z) => pz[z.id] && z.veg >= 10 && z.bad - pz[z.id].bad >= 10).map((z) => ({ id: z.id, from: pz[z.id].bad, to: z.bad })).sort((a, b) => (b.to - b.from) - (a.to - a.from)).slice(0, 5);
+    const days = Math.max(1, Math.round((rec.date - prev.date) / 86400000));
+    const dBad = Math.round((s.bad - prev.stats.bad) * 10) / 10;
+    trendHtml = `<div class="report__sec" data-trend>
+      <p class="label">Əvvəlki uçuşla müqayisə · ${days} gün əvvəl</p>
+      <p class="trend__sum">Problemli sahə: ${prev.stats.bad}% → <b>${s.bad}%</b> <span class="${dBad > 0 ? 'trend__up' : 'trend__down'}">(${dBad > 0 ? '+' : ''}${dBad})</span></p>
+      ${worse.length ? `<ul class="trend__list">${worse.map((w) => `<li><b>${w.id}</b> zonası pisləşib: ${w.from}% → ${w.to}% problem</li>`).join('')}</ul><p class="note">Bu zonalara birinci baxın: problem yayılır.</p>` : `<p class="note">Heç bir zona nəzərəçarpacaq dərəcədə pisləşməyib.</p>`}
+    </div>`;
+  }
   const r = $('[data-result]');
   r.hidden = false; $('[data-empty]').hidden = true;
   r.innerHTML = `
@@ -218,6 +231,7 @@ async function renderField(rec) {
             <button class="btn btn--primary btn--sm" data-ai-run>AI ilə səbəbləri tap</button>
           </div>
         </div>
+        ${trendHtml}
         <div class="report__sec">
           <p class="label">Zonalar (${rec.grid}×${rec.grid} şəbəkə)</p>
           ${ranked.length ? `<table class="zones"><thead><tr><th>Zona</th><th>Sağlam</th><th>Risk</th><th>Problem</th></tr></thead><tbody>
